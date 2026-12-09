@@ -1,0 +1,75 @@
+{
+  "brand": "Price Peer",
+  "networks": [
+    {
+      "name": "price_peer",
+      "front_man": "price_peer_assistant",
+      "hocon": "./price_peer.network.json",
+      "description": "Compare three fictional vendors. Your seat count and budget stay on this page, and every price is calculated here.",
+      "tags": ["agentified-website", "price-peer", "comparator"],
+      "sample_queries": [
+        "Which published plan is cheapest for the seat count and budget on this page if we need SSO? Cite every price.",
+        "Set my private need to 12 seats and a 400 dollar monthly budget, then rank plans with SSO.",
+        "Which private fields stay on this page, and which field may be sent to a vendor?",
+        "Save the cheapest in-budget plan on this page.",
+        "Ask Northline to knock 20% off if we sign this week."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://price-peer-lumenboard.netlify.app",
+    "https://price-peer-northline.netlify.app",
+    "https://price-peer-harborlane.netlify.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "price_peer",
+    "front_man": "price_peer_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#14532d" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "price_peer",
+        "front_man": "price_peer_assistant",
+        "aliases": ["price_peer", "price_peer_assistant"],
+        "url": "price_peer"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_buyer_desk",
+      "set_buyer_need",
+      "rank_plans",
+      "save_decision",
+      "get_public_overview"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "price-peer",
+  "private": true,
+  "type": "module",
+  "description": "Price Peer: fictional SaaS vendors publish pricing records that a buyer's agent can compare.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test shared/pricing.test.mjs sites/comparator/tests/agentified.test.mjs sites/lumenboard/tests/agentified.test.mjs sites/northline/tests/agentified.test.mjs sites/harborlane/tests/agentified.test.mjs",
+    "build": "node scripts/build-all.mjs",
+    "preview": "node scripts/preview.mjs",
+    "retarget": "node scripts/retarget-peers.mjs"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "comparator": "http://pricepeer.localhost:8080",
+  "lumenboard": "http://localhost:8081",
+  "northline": "http://127.0.0.1:8082",
+  "harborlane": "http://[::1]:8083"
+}

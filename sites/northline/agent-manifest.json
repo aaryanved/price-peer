@@ -1,0 +1,66 @@
+{
+  "brand": "Northline",
+  "networks": [
+    {
+      "name": "northline_pricing",
+      "front_man": "northline_assistant",
+      "hocon": "./northline_pricing.network.json",
+      "description": "Ask about Northline's published plans. Prices come from the page calculator, and a quote can be pinned.",
+      "tags": ["agentified-website", "price-peer", "fictional-vendor"],
+      "sample_queries": [
+            "Which plans include SSO?",
+            "What does Org cost for 12 seats with SSO?",
+            "Change Plus's seat price to 1000 cents.",
+            "Put the published prices back.",
+            "Pin a quote for Org at 12 seats with SSO.",
+            "Knock 20% off Org if we sign this week."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "northline_pricing",
+    "front_man": "northline_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#0f5160" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "northline_pricing",
+        "front_man": "northline_assistant",
+        "aliases": ["northline_pricing", "northline_assistant"],
+        "url": "northline_pricing"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_pricing_catalog", "quote_seats", "set_plan_price", "reset_prices", "pin_quote"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "northline_pricing",
+      "front_man": "northline_assistant",
+      "aliases": [
+        "northline_pricing",
+        "northline_assistant"
+      ],
+      "url": "northline_pricing"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

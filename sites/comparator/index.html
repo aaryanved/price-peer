@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Price Peer — compare published plans</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#desk">Skip to the buyer desk</a>
+  <p class="fiction" role="note">Fictional buyer desk. Price Peer is not a vendor and not a negotiation service. Lumenboard, Northline, and Harborlane are not real companies.</p>
+  <header class="mast">
+    <p class="eyebrow">Open Agentic Web</p>
+    <h1>Price Peer</h1>
+    <p class="pitch">Your agent asks three vendors for their public price lists. The seat count and the budget stay here. The calculator, not the model, does the arithmetic.</p>
+  </header>
+  <main id="desk">
+    <section class="need" aria-labelledby="need-heading">
+      <h2 id="need-heading">Private need</h2>
+      <p id="buyer-version">Desk version 1.</p>
+      <div class="need-row">
+        <label>Seats <input id="seat-count" inputmode="numeric" value="12"></label>
+        <label>Monthly budget in dollars <input id="budget-dollars" inputmode="decimal" value="400"></label>
+        <button id="save-need" type="button">Save on this page</button>
+      </div>
+      <p class="hint">These two numbers are not on the allow list, so a vendor network does not receive them as private context.</p>
+    </section>
+    <section class="privacy" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">What a vendor may receive</h2>
+      <p id="privacy-held"></p>
+      <p id="privacy-allowed"></p>
+      <pre id="privacy-log">No vendor has been contacted in this tab yet.</pre>
+    </section>
+    <section class="results" aria-labelledby="results-heading">
+      <h2 id="results-heading">Ranking</h2>
+      <pre id="ranking">No comparison yet.</pre>
+      <p id="decision">No decision is saved.</p>
+      <form id="save-form">
+        <label>Vendor <input id="decision-vendor" value=""></label>
+        <label>Plan <input id="decision-plan" value=""></label>
+        <label>Monthly cents <input id="decision-cents" inputmode="numeric" value="0"></label>
+        <label>Note <input id="decision-note" maxlength="80" value=""></label>
+        <input id="decision-version" type="hidden" value="1">
+        <button type="submit">Save this plan</button>
+      </form>
+    </section>
+    <section class="vendors" aria-labelledby="vendors-heading">
+      <h2 id="vendors-heading">Vendor peers</h2>
+      <ul>
+        <li><a id="link-lumenboard" href="https://price-peer-lumenboard.netlify.app/">Lumenboard</a> — project boards</li>
+        <li><a id="link-northline" href="https://price-peer-northline.netlify.app/">Northline</a> — company wiki</li>
+        <li><a id="link-harborlane" href="https://price-peer-harborlane.netlify.app/">Harborlane</a> — support desk</li>
+      </ul>
+      <p id="page-status" role="status"></p>
+      <p id="contact">desk@pricepeer.invalid</p>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Price Peer</h2>
+      <p>The assistant loads each vendor after you allow it, then ranks the records with this page's calculator.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

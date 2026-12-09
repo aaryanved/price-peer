@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "lumenboard_pricing",
+      "front_man": "lumenboard_assistant",
+      "aliases": [
+        "lumenboard_pricing",
+        "lumenboard_assistant"
+      ],
+      "url": "lumenboard_pricing"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

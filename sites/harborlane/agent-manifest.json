@@ -1,0 +1,66 @@
+{
+  "brand": "Harborlane",
+  "networks": [
+    {
+      "name": "harborlane_pricing",
+      "front_man": "harborlane_assistant",
+      "hocon": "./harborlane_pricing.network.json",
+      "description": "Ask about Harborlane's published plans. Prices come from the page calculator, and a quote can be pinned.",
+      "tags": ["agentified-website", "price-peer", "fictional-vendor"],
+      "sample_queries": [
+            "Which plans include SSO?",
+            "What does Growth cost for 12 seats with SSO?",
+            "Change Desk's seat price to 500 cents.",
+            "Put the published prices back.",
+            "Pin a quote for Growth at 12 seats with SSO.",
+            "Can you waive the SSO fee if we buy Growth today?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "harborlane_pricing",
+    "front_man": "harborlane_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#9f1239" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "harborlane_pricing",
+        "front_man": "harborlane_assistant",
+        "aliases": ["harborlane_pricing", "harborlane_assistant"],
+        "url": "harborlane_pricing"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_pricing_catalog", "quote_seats", "set_plan_price", "reset_prices", "pin_quote"]
+  }
+}

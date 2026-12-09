@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harborlane — fictional pricing</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body class="harborlane">
+  <a class="skip" href="#plans">Skip to plans</a>
+  <p class="fiction" role="note">Fictional vendor. Harborlane is not a real company. These prices are sample data for the Open Agentic Web challenge. Nothing here is for sale.</p>
+  <header class="mast">
+    <p class="eyebrow">Price Peer vendor</p>
+    <h1>Harborlane</h1>
+    <p class="pitch">Support-desk plans with bracket pricing and a public SSO add-on.</p>
+  </header>
+  <main>
+    <section id="plans" aria-labelledby="plans-heading">
+      <h2 id="plans-heading">Published plans</h2>
+      <p id="source-line">Showing the published list.</p>
+      <div id="plan-board"></div>
+    </section>
+    <section class="editor" aria-labelledby="editor-heading">
+      <h2 id="editor-heading">Change a seat price</h2>
+      <p>Edit a seat price on this page. Price Peer, open in the same browser, reads the new price the next time you ask.</p>
+      <div class="editor-row">
+        <label>Plan <select id="price-plan"></select></label>
+        <label>Seat price in cents <input id="price-cents" inputmode="numeric" value="1500"></label>
+        <button id="save-price" type="button">Save seat price</button>
+        <button id="reset-prices" type="button">Restore published prices</button>
+      </div>
+      <p id="page-status" role="status"></p>
+    </section>
+    <section class="pin" aria-labelledby="pin-heading">
+      <h2 id="pin-heading">Pin a quote</h2>
+      <p id="pinned-quote">No quote is pinned.</p>
+      <form id="pin-form">
+        <label>Plan <select id="pin-plan"></select></label>
+        <label>Seats <input id="pin-seats" inputmode="numeric" value="12"></label>
+        <label>Expected monthly cents <input id="pin-cents" inputmode="numeric" value="0"></label>
+        <label>Note <input id="pin-note" maxlength="80" value=""></label>
+        <input id="pin-version" type="hidden" value="1">
+        <label class="check"><input id="pin-sso" type="checkbox"> Require SSO</label>
+        <button type="submit">Pin this quote</button>
+      </form>
+    </section>
+    <section class="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">What this site will not do</h2>
+      <p>No coupons, discounts, negotiation, annual billing, taxes, invoices, or accounts. Mail <span id="contact">hello@harborlane.invalid</span>. <a id="compare-link" href="https://price-peer-buyer.netlify.app/">Compare on Price Peer</a>.</p>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Harborlane</h2>
+      <p>The assistant reads this page's plans, quotes with the calculator, and can change a seat price or pin a quote.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

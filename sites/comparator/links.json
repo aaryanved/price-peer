@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "networks": {
+    "price_peer": {
+      "lumenboard": "https://price-peer-lumenboard.netlify.app/lumenboard_pricing",
+      "northline": "https://price-peer-northline.netlify.app/northline_pricing",
+      "harborlane": "https://price-peer-harborlane.netlify.app/harborlane_pricing"
+    }
+  }
+}

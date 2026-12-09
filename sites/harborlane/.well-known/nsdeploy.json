@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "harborlane_pricing",
+      "front_man": "harborlane_assistant",
+      "aliases": [
+        "harborlane_pricing",
+        "harborlane_assistant"
+      ],
+      "url": "harborlane_pricing"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

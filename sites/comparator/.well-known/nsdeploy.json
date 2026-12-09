@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "price_peer",
+      "front_man": "price_peer_assistant",
+      "aliases": [
+        "price_peer",
+        "price_peer_assistant"
+      ],
+      "url": "price_peer"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
